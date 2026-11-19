@@ -244,3 +244,8 @@ select.al-input { appearance: none; background-image: linear-gradient(45deg, tra
 .prose h2 { margin: var(--space-7) 0 var(--space-4); }
 .prose { max-width: var(--measure); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Vantagens */
+.vantagens__icon { display: block; color: var(--accent); margin-bottom: var(--space-4); }
+.grid-3 { display: grid; gap: var(--space-5); }
+@media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); } }

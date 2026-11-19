@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { Button, Checklist, FeatureList, Photo, ProcessSteps, Section, SectionHeading, ServiceCard, Statement } from "@/components/ui";
 import { FinalCta } from "@/components/FinalCta";
-import { getPosts } from "@/lib/data";
+import { Vantagens } from "@/components/Vantagens";
 
-export default async function Home() {
-  const posts = await getPosts(3);
+export default function Home() {
   return (
     <>
       {/* 1. Hero */}
@@ -14,13 +12,13 @@ export default async function Home() {
             <p className="eyebrow">Altiva · João Pessoa</p>
             <h1 className="display hero__title">Autonomia para viver, aprender e participar.</h1>
             <p className="lead hero__lead">Soluções individualizadas para ampliar a participação de pessoas neurodivergentes nos diferentes contextos da vida.</p>
-            <p className="label hero__services"><span>Facilitador Escolar</span><span>Facilitador de Autonomia</span></p>
+            <p className="label hero__services"><span>Facilitador Escolar</span><span>Facilitador de Autonomia</span><span>Acompanhante Hospitalar</span></p>
             <div className="btn-row">
               <Button href="/quem-somos">Conheça a Altiva</Button>
               <Button href="/contato" variant="secondary">Falar com a Altiva</Button>
             </div>
           </div>
-          <Photo caption="Fotografia editorial · rotina cotidiana" />
+          <Photo src="/images/hero-rotina.svg" caption="Rotina cotidiana com apoio" />
         </div>
       </Section>
 
@@ -33,8 +31,8 @@ export default async function Home() {
 
       {/* 3. Serviços */}
       <Section>
-        <SectionHeading eyebrow="Nossos serviços" title="Dois jeitos de ampliar possibilidades" />
-        <div className="grid-2">
+        <SectionHeading eyebrow="Nossos serviços" title="Três jeitos de ampliar possibilidades" />
+        <div className="grid-3">
           <ServiceCard number="01" title="Facilitador Escolar" href="/facilitador-escolar"
             summary="Suporte individualizado para aprender, participar e desenvolver-se no ambiente escolar.">
             O Facilitador Escolar atua em parceria com o estudante, a família e a escola, favorecendo a participação nas atividades, a autonomia e a inclusão na rotina escolar.
@@ -42,6 +40,10 @@ export default async function Home() {
           <ServiceCard number="02" title="Facilitador de Autonomia" href="/facilitador-autonomia"
             summary="Suporte para ampliar independência, participação e segurança na vida cotidiana.">
             Um acompanhamento individualizado para pessoas que necessitam de suporte em atividades, deslocamentos, compromissos, experiências sociais e diferentes contextos da vida.
+          </ServiceCard>
+          <ServiceCard number="03" title="Acompanhante Hospitalar" href="/acompanhante-hospitalar"
+            summary="Acompanhamento individualizado durante a permanência hospitalar.">
+            Contribui para o bem-estar, a segurança e o acolhimento de crianças, adolescentes, adultos e idosos durante a internação.
           </ServiceCard>
         </div>
       </Section>
@@ -84,7 +86,7 @@ export default async function Home() {
       {/* 7. Para os pais */}
       <Section spacious>
         <div className="split">
-          <Photo shape="wide" tone="slate" caption="Fotografia editorial · família" />
+          <Photo shape="wide" tone="slate" src="/images/familia.svg" caption="Famílias" />
           <div className="stack">
             <p className="eyebrow">Para as famílias</p>
             <h2 className="h2">Para quem cuida, confiança também é essencial.</h2>
@@ -113,20 +115,7 @@ export default async function Home() {
         <Checklist columns={2} items={["Seleção criteriosa", "Documentação profissional", "Referências", "Formação", "Treinamento", "Acompanhamento", "Comunicação estruturada", "Respeito à privacidade", "Compromisso ético"]} />
       </Section>
 
-      {/* 10. Blog */}
-      <Section tone="sand">
-        <SectionHeading eyebrow="Blog" title="Olhares sobre inclusão e autonomia" />
-        <div className="post-grid post-grid--3">
-          {posts.map((p) => (
-            <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card">
-              <span className="eyebrow">{p.category}</span>
-              <h3 className="h4">{p.title}</h3>
-              <p className="small muted">{p.excerpt}</p>
-            </Link>
-          ))}
-        </div>
-        <div style={{ marginTop: 48 }}><Button variant="link" href="/blog">Ver todos os artigos</Button></div>
-      </Section>
+      <Vantagens />
 
       <FinalCta />
     </>

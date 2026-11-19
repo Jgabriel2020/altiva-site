@@ -137,14 +137,17 @@ export function Pattern({ tone = "light", size = 120, opacity, children, classNa
 }
 
 /* ---------- Foto editorial (espaço reservado até as fotos reais) ---------- */
-export function Photo({ caption, shape = "tall", tone }: { caption: string; shape?: "tall" | "wide"; tone?: "slate" }) {
+export function Photo({ caption, shape = "tall", tone, src }: { caption: string; shape?: "tall" | "wide"; tone?: "slate"; src?: string }) {
   return (
     <figure className={cx("photo", `photo--${shape}`, tone === "slate" && "photo--slate")} role="img" aria-label={caption}>
-      <div className="photo__mark" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={tone === "slate" ? "/logos/simbolo-cream.png" : "/logos/simbolo-navy.png"} alt="" />
-      </div>
-      <figcaption className="photo__cap">{caption}</figcaption>
+      {src && /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: -1 }} />}
+      {!src && (
+        <div className="photo__mark" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={tone === "slate" ? "/logos/simbolo-cream.png" : "/logos/simbolo-navy.png"} alt="" />
+        </div>
+      )}
+      {!src && <figcaption className="photo__cap">{caption}</figcaption>}
     </figure>
   );
 }

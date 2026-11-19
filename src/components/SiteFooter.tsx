@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./ui";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -17,6 +17,7 @@ export function SiteFooter() {
             <ul>
               <li><Link href="/facilitador-escolar" className="small">Facilitador Escolar</Link></li>
               <li><Link href="/facilitador-autonomia" className="small">Facilitador de Autonomia</Link></li>
+              <li><Link href="/acompanhante-hospitalar" className="small">Acompanhante Hospitalar</Link></li>
               <li><Link href="/escolas" className="small">Parcerias com escolas</Link></li>
             </ul>
           </div>
@@ -24,14 +25,13 @@ export function SiteFooter() {
             <p className="eyebrow">Altiva</p>
             <ul>
               <li><Link href="/quem-somos" className="small">Quem somos</Link></li>
-              <li><Link href="/blog" className="small">Blog</Link></li>
               <li><Link href="/contato" className="small">Contato</Link></li>
             </ul>
           </div>
           <div className="al-footer__col">
             <p className="eyebrow">Contato</p>
             <ul>
-              <li><a href={site.whatsapp} className="small" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a href={whatsappLink()} className="small" target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a></li>
               <li><a href={site.instagram} className="small" target="_blank" rel="noopener noreferrer">Instagram</a></li>
               <li><a href={`mailto:${site.email}`} className="small">E-mail</a></li>
             </ul>

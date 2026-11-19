@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Button, FeatureList, Photo, Section, SectionHeading, Statement } from "@/components/ui";
+import { Button, Checklist, FeatureList, Photo, Section, SectionHeading, Statement } from "@/components/ui";
+import { Vantagens } from "@/components/Vantagens";
 import { FinalCta } from "@/components/FinalCta";
 
 export const metadata: Metadata = { title: "Facilitador de Autonomia", description: "Suporte para ampliar independência, participação e segurança na vida cotidiana." };
@@ -15,7 +16,7 @@ export default function Page() {
             <p className="lead muted">Significa ter o suporte necessário para fazer cada vez mais por si.</p>
             <div className="btn-row"><Button href="/contato">Falar com a Altiva</Button></div>
           </div>
-          <Photo shape="wide" caption="Fotografia editorial · vida cotidiana" />
+          <Photo shape="wide" src="/images/vida-cotidiana.svg" caption="Vida cotidiana" />
         </div>
       </Section>
 
@@ -36,6 +37,23 @@ export default function Page() {
         ]} />
       </Section>
 
+      <Section tone="sand">
+        <div className="split">
+          <SectionHeading eyebrow="Atividades" title="Acompanhamento no dia a dia"
+            lead="Voltado a pessoas idosas que necessitam de apoio para ampliar sua autonomia." />
+          <Checklist items={[
+            "Eventos sociais",
+            "Consultas",
+            "Sessões de fisioterapia, hidroterapia, pilates, terapias integrativas ou similares",
+            "Serviços de estética – salões e barbearias",
+            "Supermercado ou empórios",
+            "Pendências burocráticas em repartições públicas ou privadas, exceto instituições bancárias",
+            "Pet do idoso em idas ao veterinário ou passeios curtos",
+          ]} />
+        </div>
+      </Section>
+
+      <Vantagens />
       <FinalCta />
     </>
   );

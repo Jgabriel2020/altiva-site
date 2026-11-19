@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button, Checklist, Photo, ProcessSteps, Section, SectionHeading } from "@/components/ui";
+import { Vantagens } from "@/components/Vantagens";
 import { FinalCta } from "@/components/FinalCta";
 
 export const metadata: Metadata = { title: "Facilitador Escolar", description: "Suporte individualizado para aprender, participar e desenvolver-se no ambiente escolar." };
@@ -15,7 +16,7 @@ export default function Page() {
             <p className="lead muted">Suporte individualizado para aprender, participar e desenvolver-se no ambiente escolar.</p>
             <div className="btn-row"><Button href="/contato">Falar com a Altiva</Button></div>
           </div>
-          <Photo shape="wide" caption="Fotografia editorial · escola" />
+          <Photo shape="wide" src="/images/escola.svg" caption="Escola" />
         </div>
       </Section>
 
@@ -46,6 +47,7 @@ export default function Page() {
         ]} />
       </Section>
 
+      <Vantagens />
       <FinalCta />
     </>
   );
